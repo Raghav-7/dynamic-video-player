@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<widget id="mycompany.dynamicvideoplayer.DynamicVideoPlayer" pluginWidget="true" needsEntityContext="true" offlineCapable="true" supportedPlatform="Web" xmlns="http://www.mendix.com/widget/1.0/">
+    <name>Dynamic Video Player</name>
+    <description>Dynamic Video Player Widget using Video.js</description>
+    <icon />
+    <properties>
+        <propertyGroup caption="General">
+            <propertyGroup caption="Data Source">
+                <property key="videoFile" type="datasource" isList="true" required="false">
+                    <caption>Video File Entity</caption>
+                    <description>Provide a System.FileDocument entity. This takes the highest priority.</description>
+                </property>
+                <property key="videoUrlExpr" type="expression" required="false">
+                    <caption>Video URL Expression</caption>
+                    <description>Use an expression (or call a Microflow/Nanoflow that returns a string) to provide the video URL. Takes priority over the Attribute.</description>
+                    <returnType type="String" />
+                </property>
+                <property key="videoUrlAttr" type="attribute" required="false">
+                    <caption>Video URL Attribute</caption>
+                    <description>A string attribute containing the video URL.</description>
+                    <attributeTypes>
+                        <attributeType name="String" />
+                    </attributeTypes>
+                </property>
+                <property key="videoBase64Expr" type="expression" required="false">
+                    <caption>Video Base64 Expression</caption>
+                    <description>Use an expression to provide the raw Base64 string of the video. Takes priority over the Base64 Attribute.</description>
+                    <returnType type="String" />
+                </property>
+                <property key="videoBase64Attr" type="attribute" required="false">
+                    <caption>Video Base64 Attribute</caption>
+                    <description>A string attribute containing the raw Base64 string of the video.</description>
+                    <attributeTypes>
+                        <attributeType name="String" />
+                    </attributeTypes>
+                </property>
+            </propertyGroup>
+
+            <propertyGroup caption="Subtitles">
+                <property key="captionFile" type="datasource" isList="true" required="false">
+                    <caption>Caption File Entity</caption>
+                    <description>Provide a System.FileDocument entity containing the .vtt subtitle file (the first item will be used).</description>
+                </property>
+                <property key="captionLabel" type="string" required="false" defaultValue="English">
+                    <caption>Caption Label</caption>
+                    <description>Label for the caption track, e.g., 'English'.</description>
+                </property>
+                <property key="captionLanguage" type="string" required="false" defaultValue="en">
+                    <caption>Caption Language</caption>
+                    <description>Language code for the caption track, e.g., 'en'.</description>
+                </property>
+            </propertyGroup>
+
+            <propertyGroup caption="Playback Configuration">
+                <property key="autoplay" type="boolean" defaultValue="false">
+                    <caption>Autoplay</caption>
+                    <description>Automatically start playing the video when loaded.</description>
+                </property>
+                <property key="loop" type="boolean" defaultValue="false">
+                    <caption>Loop</caption>
+                    <description>Automatically loop the video.</description>
+                </property>
+                <property key="muted" type="boolean" defaultValue="false">
+                    <caption>Muted</caption>
+                    <description>Mute the video by default.</description>
+                </property>
+                <property key="showControls" type="boolean" defaultValue="true">
+                    <caption>Show Controls</caption>
+                    <description>Display Video.js standard controls.</description>
+                </property>
+            </propertyGroup>
+
+            <propertyGroup caption="Advanced Options">
+                <property key="skipInterval" type="integer" defaultValue="10">
+                    <caption>Skip Interval (seconds)</caption>
+                    <description>The amount of time in seconds to skip forward or backward.</description>
+                </property>
+                <property key="playbackRates" type="string" defaultValue="0.5, 1, 1.5, 2">
+                    <caption>Playback Rates</caption>
+                    <description>Comma separated list of playback rates (e.g. 0.5, 1, 1.5, 2).</description>
+                </property>
+                <property key="posterImageUrl" type="expression" required="false">
+                    <caption>Poster Image URL</caption>
+                    <description>Expression returning the poster image URL to show before playback starts.</description>
+                    <returnType type="String" />
+                </property>
+                <property key="startTime" type="integer" defaultValue="0" required="true">
+                    <caption>Start Time (seconds)</caption>
+                    <description>Time in seconds where the video should start initially.</description>
+                </property>
+            </propertyGroup>
+        </propertyGroup>
+
+        <propertyGroup caption="Events">
+            <property key="onPlay" type="action" required="false">
+                <caption>On Play</caption>
+                <description>Action triggered when the video starts playing.</description>
+            </property>
+            <property key="onPause" type="action" required="false">
+                <caption>On Pause</caption>
+                <description>Action triggered when the video is paused.</description>
+            </property>
+            <property key="onEnded" type="action" required="false">
+                <caption>On Ended</caption>
+                <description>Action triggered when the video finishes playing.</description>
+            </property>
+            <property key="onTimeUpdate" type="action" required="false">
+                <caption>On Time Update</caption>
+                <description>Action triggered while video is playing (throttled to 1 second maximum).</description>
+            </property>
+        </propertyGroup>
+    </properties>
+</widget>

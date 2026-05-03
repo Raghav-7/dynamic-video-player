@@ -1,0 +1,98 @@
+/* ===================================================================
+   Dynamic Video Player Widget - Styles
+   =================================================================== */
+
+/* Main container */
+.dynamic-video-player-container {
+    width: 100%;
+    position: relative;
+    min-height: 200px;
+    background-color: #000;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.dynamic-video-player-container .video-js {
+    width: 100%;
+    height: 100%;
+    min-height: inherit;
+}
+
+/* Responsive: maintain 16:9 aspect ratio by default */
+.dynamic-video-player-container::before {
+    content: "";
+    display: block;
+    padding-top: 56.25%; /* 16:9 */
+}
+
+.dynamic-video-player-container > .video-js {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Error state */
+.dynamic-video-player-error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 200px;
+    background-color: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    padding: 2rem;
+    text-align: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.dynamic-video-player-error-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    color: #dc2626;
+}
+
+.dynamic-video-player-error p {
+    margin: 0.25rem 0;
+}
+
+.dynamic-video-player-error-hint {
+    font-size: 0.8rem;
+    color: #b91c1c;
+    opacity: 0.8;
+}
+
+/* Loading state */
+.dynamic-video-player-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 200px;
+    background-color: #1a1a2e;
+    color: #e0e0e0;
+    border-radius: 8px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    animation: dvp-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes dvp-pulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+/* Cleaned up custom settings styling */
+.vjs-settings-menu-button .vjs-icon-placeholder:before {
+    content: "\f114"; /* Gear icon */
+}
+
+.vjs-settings-back-item {
+    font-weight: bold;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    margin-bottom: 4px;
+    padding-bottom: 4px;
+}

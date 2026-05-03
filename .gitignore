@@ -1,0 +1,6 @@
+node_modules/
+dist/
+dist/*
+!dist/**/*.mpk
+.DS_Store
+build_log.txt
